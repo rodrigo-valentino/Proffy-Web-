@@ -8,10 +8,11 @@
 
 A validação da tela de recuperação de senha (`ForgotPasswordActivity`)
 foi implementada utilizando `addTextChangedListener` e `setOnFocusChangeListener` 
-no campo de e-mail (`TextInputEditText`). 
-A cada alteração no texto ou saída do campo, a função `validateEmail` 
-verifica se o campo não está vazio e se o e-mail é válido 
-utilizando `Patterns.EMAIL_ADDRESS`. Se inválido, o `TextInputLayout` 
+no campo de e-mail (`TextInputEditText`). Para evitar código duplicado e seguir 
+as boas práticas do projeto, a função de validação de e-mail foi extraída 
+para um utilitário chamado `ValidationUtils`, que agora é reaproveitado tanto pela tela de recuperação de senha quanto pela tela de cadastro (`RegisterStepTwoActivity`). 
+
+A cada alteração no texto ou saída do campo, a verificação utiliza `Patterns.EMAIL_ADDRESS`. Se inválido, o `TextInputLayout` 
 exibe a mensagem de erro correspondente. 
 Quando o e-mail é válido, o erro é removido e o 
 botão tem seu estado alterado para verde habilitado com o 

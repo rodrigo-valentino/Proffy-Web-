@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Bundle
-import android.util.Patterns
+
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
@@ -13,7 +13,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.addTextChangedListener
 import com.rafael.proffy.R
 import com.rafael.proffy.databinding.ActivityRegisterStepTwoBinding
-import org.intellij.lang.annotations.Pattern
+
 
 class RegisterStepTwoActivity : AppCompatActivity() {
     private lateinit var binding: ActivityRegisterStepTwoBinding
@@ -79,7 +79,7 @@ class RegisterStepTwoActivity : AppCompatActivity() {
         val email = binding.textInputEditEmail.text.toString()
         val password = binding.textInputEditPassword.text.toString()
 
-        if (isValidEmail(email) && password.length > 4) {
+        if (com.rafael.proffy.utils.ValidationUtils.isValidEmail(email) && password.length > 4) {
             //val intent = Intent(this, RegisterStepTwoActivity::class.java)
             //startActivity(intent)
         } else {
@@ -87,8 +87,5 @@ class RegisterStepTwoActivity : AppCompatActivity() {
             binding.textInputEditPassword.error = "Deve conter pelo menos 5 caracteres."
         }
 
-    }
-    private fun isValidEmail(email: String): Boolean {
-        return email.isNotEmpty() && Patterns.EMAIL_ADDRESS.matcher(email).matches()
     }
 }
